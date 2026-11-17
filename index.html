@@ -204,7 +204,7 @@ h2 { font-size: 1.05rem; font-weight: 700; margin: 0 0 1rem; }
 .wall-status.remaining { color: var(--accent); }
 
 .ref-table { overflow-x: auto; }
-.ref-table table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 460px; }
+.ref-table table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 0; }
 .ref-table th, .ref-table td { padding: 0.5rem 0.5rem; border-bottom: 1px solid var(--line); text-align: left; }
 .ref-table td.num { font-variant-numeric: tabular-nums; text-align: right; }
 
@@ -294,6 +294,15 @@ footer.site-footer a { color: var(--accent); }
 .related-tools a { color: var(--accent); font-weight: 700; text-decoration: none; }
 .related-tools a:hover { text-decoration: underline; }
 .related-tools li p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.85rem; }
+/* スマホで表が画面からはみ出さないように（2026-11-17） */
+@media (max-width: 600px) {
+  .ref-table table { font-size: 0.8rem; }
+  .ref-table th, .ref-table td { padding: 0.45rem 0.3rem; }
+  .ref-table th, .ref-table td:first-child { white-space: normal; }
+  .ref-table td.nw { white-space: nowrap; }
+  .ref-table th:first-child, .ref-table td:first-child { min-width: 5em; position: sticky; left: 0; z-index: 1; background: var(--bg); box-shadow: 1px 0 0 var(--line); }
+  .ref-table tr.best td:first-child, .ref-table tr.total td:first-child, .ref-table tr.next td:first-child, .ref-table tr.highlight td:first-child { background: var(--best-bg, var(--bg)); }
+}
 </style>
 </head>
 <body>
@@ -449,7 +458,7 @@ footer.site-footer a { color: var(--accent); }
           <tr><td>170万円</td><td>かかる</td><td>かからない</td><td>自分で加入</td><td class="num">36万円（配偶者特別控除）</td></tr>
           <tr><td>178万円</td><td>かかる</td><td>かからない</td><td>自分で加入</td><td class="num">31万円（配偶者特別控除）</td></tr>
           <tr><td>200万円</td><td>かかる</td><td><strong>かかる</strong>（少額）</td><td>自分で加入</td><td class="num">6万円（配偶者特別控除）</td></tr>
-          <tr><td>207万円超</td><td>かかる</td><td>かかる</td><td>自分で加入</td><td class="num">0円</td></tr>
+          <tr><td>207万円超</td><td>かかる</td><td>かかる</td><td>自分で加入</td><td class="num nw">0円</td></tr>
         </tbody>
       </table>
     </div>
