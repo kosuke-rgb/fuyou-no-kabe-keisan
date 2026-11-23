@@ -303,6 +303,17 @@ footer.site-footer a { color: var(--accent); }
   .ref-table th:first-child, .ref-table td:first-child { min-width: 5em; position: sticky; left: 0; z-index: 1; background: var(--bg); box-shadow: 1px 0 0 var(--line); }
   .ref-table tr.best td:first-child, .ref-table tr.total td:first-child, .ref-table tr.next td:first-child, .ref-table tr.highlight td:first-child { background: var(--best-bg, var(--bg)); }
 }
+/* スマホでは横長の早見表をカード表示に（2026-11-23） */
+@media (max-width: 600px) {
+  .ref-table table.stack, .ref-table table.stack tbody, .ref-table table.stack tr, .ref-table table.stack td { display: block; width: auto; }
+  .ref-table table.stack thead { display: none; }
+  .ref-table table.stack tr { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 0.6rem; padding: 0.35rem 0.7rem; }
+  .ref-table table.stack td { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem; border: 0; padding: 0.22rem 0; text-align: right; position: static; box-shadow: none; min-width: 0; background: none; font-size: 0.86rem; white-space: normal; }
+  .ref-table table.stack td > span { text-align: right; white-space: nowrap; }
+  .ref-table table.stack td::before { content: attr(data-label); color: var(--muted); text-align: left; font-weight: 400; flex: 1 1 auto; }
+  .ref-table table.stack td:first-child { display: block; text-align: left; font-weight: 700; border-bottom: 1px solid var(--line); padding-bottom: 0.35rem; margin-bottom: 0.2rem; }
+  .ref-table table.stack td:first-child::before { content: none; }
+}
 </style>
 </head>
 <body>
@@ -446,19 +457,19 @@ footer.site-footer a { color: var(--accent); }
     <h2>配偶者の扶養に入っているパートの年収別 早見表（2026年）</h2>
     <p>配偶者（夫など）の扶養に入ってパートで働く場合に、年収ごとに「自分の税金・社会保険」と「配偶者が受けられる控除」がどう変わるかをまとめました。勤務先の従業員が50人以下、または週20時間未満で、勤務先の社会保険に加入しない場合の目安です。</p>
     <div class="ref-table" style="overflow-x:auto">
-      <table style="white-space:nowrap">
+      <table class="stack" style="white-space:nowrap">
         <thead><tr><th>パートの年収</th><th>自分の住民税</th><th>自分の所得税</th><th>社会保険</th><th class="num">配偶者の控除額</th></tr></thead>
         <tbody>
-          <tr><td>100万円</td><td>かからない</td><td>かからない</td><td>扶養のまま</td><td class="num">38万円（配偶者控除）</td></tr>
-          <tr><td>119万円</td><td>かからない</td><td>かからない</td><td>扶養のまま</td><td class="num">38万円（配偶者控除）</td></tr>
-          <tr><td>125万円</td><td><strong>かかる</strong></td><td>かからない</td><td>扶養のまま</td><td class="num">38万円（配偶者控除）</td></tr>
-          <tr><td>130万円</td><td>かかる</td><td>かからない</td><td><strong>扶養から外れる</strong></td><td class="num">38万円（配偶者控除）</td></tr>
-          <tr><td>136万円</td><td>かかる</td><td>かからない</td><td>自分で加入</td><td class="num">38万円（配偶者控除）</td></tr>
-          <tr><td>150万円</td><td>かかる</td><td>かからない</td><td>自分で加入</td><td class="num">38万円（配偶者特別控除）</td></tr>
-          <tr><td>170万円</td><td>かかる</td><td>かからない</td><td>自分で加入</td><td class="num">36万円（配偶者特別控除）</td></tr>
-          <tr><td>178万円</td><td>かかる</td><td>かからない</td><td>自分で加入</td><td class="num">31万円（配偶者特別控除）</td></tr>
-          <tr><td>200万円</td><td>かかる</td><td><strong>かかる</strong>（少額）</td><td>自分で加入</td><td class="num">6万円（配偶者特別控除）</td></tr>
-          <tr><td>207万円超</td><td>かかる</td><td>かかる</td><td>自分で加入</td><td class="num nw">0円</td></tr>
+          <tr><td data-label="パートの年収">100万円</td><td data-label="自分の住民税"><span>かからない</span></td><td data-label="自分の所得税"><span>かからない</span></td><td data-label="社会保険"><span>扶養のまま</span></td><td class="num" data-label="配偶者の控除額"><span>38万円（配偶者控除）</span></td></tr>
+          <tr><td data-label="パートの年収">119万円</td><td data-label="自分の住民税"><span>かからない</span></td><td data-label="自分の所得税"><span>かからない</span></td><td data-label="社会保険"><span>扶養のまま</span></td><td class="num" data-label="配偶者の控除額"><span>38万円（配偶者控除）</span></td></tr>
+          <tr><td data-label="パートの年収">125万円</td><td data-label="自分の住民税"><span><strong>かかる</strong></span></td><td data-label="自分の所得税"><span>かからない</span></td><td data-label="社会保険"><span>扶養のまま</span></td><td class="num" data-label="配偶者の控除額"><span>38万円（配偶者控除）</span></td></tr>
+          <tr><td data-label="パートの年収">130万円</td><td data-label="自分の住民税"><span>かかる</span></td><td data-label="自分の所得税"><span>かからない</span></td><td data-label="社会保険"><span><strong>扶養から外れる</strong></span></td><td class="num" data-label="配偶者の控除額"><span>38万円（配偶者控除）</span></td></tr>
+          <tr><td data-label="パートの年収">136万円</td><td data-label="自分の住民税"><span>かかる</span></td><td data-label="自分の所得税"><span>かからない</span></td><td data-label="社会保険"><span>自分で加入</span></td><td class="num" data-label="配偶者の控除額"><span>38万円（配偶者控除）</span></td></tr>
+          <tr><td data-label="パートの年収">150万円</td><td data-label="自分の住民税"><span>かかる</span></td><td data-label="自分の所得税"><span>かからない</span></td><td data-label="社会保険"><span>自分で加入</span></td><td class="num" data-label="配偶者の控除額"><span>38万円（配偶者特別控除）</span></td></tr>
+          <tr><td data-label="パートの年収">170万円</td><td data-label="自分の住民税"><span>かかる</span></td><td data-label="自分の所得税"><span>かからない</span></td><td data-label="社会保険"><span>自分で加入</span></td><td class="num" data-label="配偶者の控除額"><span>36万円（配偶者特別控除）</span></td></tr>
+          <tr><td data-label="パートの年収">178万円</td><td data-label="自分の住民税"><span>かかる</span></td><td data-label="自分の所得税"><span>かからない</span></td><td data-label="社会保険"><span>自分で加入</span></td><td class="num" data-label="配偶者の控除額"><span>31万円（配偶者特別控除）</span></td></tr>
+          <tr><td data-label="パートの年収">200万円</td><td data-label="自分の住民税"><span>かかる</span></td><td data-label="自分の所得税"><span><strong>かかる</strong>（少額）</span></td><td data-label="社会保険"><span>自分で加入</span></td><td class="num" data-label="配偶者の控除額"><span>6万円（配偶者特別控除）</span></td></tr>
+          <tr><td data-label="パートの年収">207万円超</td><td data-label="自分の住民税"><span>かかる</span></td><td data-label="自分の所得税"><span>かかる</span></td><td data-label="社会保険"><span>自分で加入</span></td><td class="num nw" data-label="配偶者の控除額"><span>0円</span></td></tr>
         </tbody>
       </table>
     </div>
